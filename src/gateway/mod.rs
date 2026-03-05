@@ -11,6 +11,7 @@ pub mod api;
 pub mod sse;
 pub mod static_files;
 pub mod ws;
+pub mod ws_voice;
 
 use crate::channels::{
     Channel, LinqChannel, NextcloudTalkChannel, SendMessage, WatiChannel, WhatsAppChannel,
@@ -687,6 +688,8 @@ pub async fn run_gateway(host: &str, port: u16, config: Config) -> Result<()> {
         .route("/api/events", get(sse::handle_sse_events))
         // ── WebSocket agent chat ──
         .route("/ws/chat", get(ws::handle_ws_chat))
+        // ── WebSocket voice pipeline ──
+        .route("/ws/voice", get(ws_voice::handle_ws_voice))
         // ── Static assets (web dashboard) ──
         .route("/_app/{*path}", get(static_files::handle_static))
         // ── Config PUT with larger body limit ──

@@ -217,6 +217,10 @@ pub struct Config {
     /// Voice transcription configuration (Whisper API via Groq).
     #[serde(default)]
     pub transcription: TranscriptionConfig,
+
+    /// Voice pipeline configuration (`[voice]` section).
+    #[serde(default)]
+    pub voice: VoiceConfig,
 }
 
 /// Named provider profile definition compatible with Codex app-server style config.
@@ -388,6 +392,44 @@ impl Default for TranscriptionConfig {
             model: default_transcription_model(),
             language: None,
             max_duration_secs: default_transcription_max_duration_secs(),
+        }
+    }
+}
+
+// ── Voice pipeline ──────────────────────────────────────────────
+
+fn default_stt_url() -> String {
+    "http://127.0.0.1:8090/transcribe".to_string()
+}
+
+fn default_voice_sample_rate() -> u32 {
+    16000
+}
+
+/// Voice pipeline configuration for browser-based audio + server-side STT + streaming LLM.
+#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
+pub struct VoiceConfig {
+    /// Enable the /ws/voice endpoint.
+    #[serde(default)]
+    pub enabled: bool,
+    /// STT sidecar URL (POST endpoint that accepts audio and returns {"text": "..."}).
+    #[serde(default = "default_stt_url")]
+    pub stt_url: String,
+    /// Expected sample rate of incoming PCM audio (default: 16000).
+    #[serde(default = "default_voice_sample_rate")]
+    pub sample_rate: u32,
+    /// Language hint for STT (e.g. "zh", "en").
+    #[serde(default)]
+    pub language: Option<String>,
+}
+
+impl Default for VoiceConfig {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            stt_url: default_stt_url(),
+            sample_rate: default_voice_sample_rate(),
+            language: None,
         }
     }
 }
@@ -3629,6 +3671,7 @@ impl Default for Config {
             hardware: HardwareConfig::default(),
             query_classification: QueryClassificationConfig::default(),
             transcription: TranscriptionConfig::default(),
+            voice: VoiceConfig::default(),
         }
     }
 }
@@ -5161,6 +5204,7 @@ default_temperature = 0.7
             hooks: HooksConfig::default(),
             hardware: HardwareConfig::default(),
             transcription: TranscriptionConfig::default(),
+            voice: VoiceConfig::default(),
         };
 
         let toml_str = toml::to_string_pretty(&config).unwrap();
@@ -5343,6 +5387,7 @@ tool_dispatcher = "xml"
             hooks: HooksConfig::default(),
             hardware: HardwareConfig::default(),
             transcription: TranscriptionConfig::default(),
+            voice: VoiceConfig::default(),
         };
 
         config.save().await.unwrap();

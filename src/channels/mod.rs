@@ -35,6 +35,7 @@ pub mod slack;
 pub mod telegram;
 pub mod traits;
 pub mod transcription;
+pub mod voice;
 pub mod wati;
 pub mod whatsapp;
 #[cfg(feature = "whatsapp-web")]
