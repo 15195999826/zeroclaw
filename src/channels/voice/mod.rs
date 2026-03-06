@@ -66,4 +66,33 @@ pub enum ServerMessage {
     LlmDone { full_response: String },
     /// Error.
     Error { message: String },
+
+    // ── Claude Code task events ─────────────────────────────────
+    /// A Claude Code programming task has started.
+    #[serde(rename = "claude_code.started")]
+    ClaudeCodeStarted {
+        task_id: String,
+        task: String,
+        variant: String,
+    },
+    /// Progress event from a running Claude Code task.
+    #[serde(rename = "claude_code.progress")]
+    ClaudeCodeProgress {
+        task_id: String,
+        /// "assistant" | "tool_use" | "tool_result"
+        event_type: String,
+        summary: String,
+    },
+    /// Claude Code task completed successfully.
+    #[serde(rename = "claude_code.completed")]
+    ClaudeCodeCompleted {
+        task_id: String,
+        result: String,
+    },
+    /// Claude Code task failed.
+    #[serde(rename = "claude_code.failed")]
+    ClaudeCodeFailed {
+        task_id: String,
+        error: String,
+    },
 }

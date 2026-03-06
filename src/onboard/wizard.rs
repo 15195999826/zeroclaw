@@ -170,6 +170,7 @@ pub async fn run_wizard(force: bool) -> Result<Config> {
         query_classification: crate::config::QueryClassificationConfig::default(),
         transcription: crate::config::TranscriptionConfig::default(),
         voice: crate::config::VoiceConfig::default(),
+        claude_code: crate::tools::claude_code::ClaudeCodeConfig::default(),
     };
 
     println!(
@@ -522,6 +523,7 @@ async fn run_quick_setup_with_home(
         query_classification: crate::config::QueryClassificationConfig::default(),
         transcription: crate::config::TranscriptionConfig::default(),
         voice: crate::config::VoiceConfig::default(),
+        claude_code: crate::tools::claude_code::ClaudeCodeConfig::default(),
     };
 
     config.save().await?;

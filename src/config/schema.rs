@@ -221,6 +221,10 @@ pub struct Config {
     /// Voice pipeline configuration (`[voice]` section).
     #[serde(default)]
     pub voice: VoiceConfig,
+
+    /// Claude Code CLI integration (`[claude_code]` section).
+    #[serde(default)]
+    pub claude_code: crate::tools::claude_code::ClaudeCodeConfig,
 }
 
 /// Named provider profile definition compatible with Codex app-server style config.
@@ -3672,6 +3676,7 @@ impl Default for Config {
             query_classification: QueryClassificationConfig::default(),
             transcription: TranscriptionConfig::default(),
             voice: VoiceConfig::default(),
+            claude_code: crate::tools::claude_code::ClaudeCodeConfig::default(),
         }
     }
 }
@@ -5205,6 +5210,7 @@ default_temperature = 0.7
             hardware: HardwareConfig::default(),
             transcription: TranscriptionConfig::default(),
             voice: VoiceConfig::default(),
+            claude_code: crate::tools::claude_code::ClaudeCodeConfig::default(),
         };
 
         let toml_str = toml::to_string_pretty(&config).unwrap();
@@ -5388,6 +5394,7 @@ tool_dispatcher = "xml"
             hardware: HardwareConfig::default(),
             transcription: TranscriptionConfig::default(),
             voice: VoiceConfig::default(),
+            claude_code: crate::tools::claude_code::ClaudeCodeConfig::default(),
         };
 
         config.save().await.unwrap();
